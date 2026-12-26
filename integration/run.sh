@@ -8,7 +8,7 @@
 #
 # parity CASE  — `yup-yes CASE | head -n N` must equal `yes CASE | head -n N`.
 # assert WANT  — yup-yes must produce WANT exactly (documented divergences).
-set -eu
+set -o errexit -o nounset
 
 fails=0
 cap=3
@@ -43,10 +43,8 @@ parity
 parity hello
 parity foo
 
-# Documented divergence: an explicit empty operand collapses to the default
-# "y" (cmd-yes treats an empty text as "unset"), whereas GNU `yes ""` repeats a
-# blank line. Asserted with the count extension to keep the output finite.
-assert "$(printf 'y\ny')" -n 2 ""
+# An empty STRING repeats an empty line.
+parity ""
 
 # -n / --count: a yup-yes extension (GNU yes has no count flag). It bounds the
 # stream itself, so no head cap is needed; assert the exact finite output.
